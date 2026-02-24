@@ -3,135 +3,240 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Generador de Imágenes - Avatar Creator</title>
+    <title>Image Generator</title>
     <link rel="stylesheet" href="styles.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
+    <div class="app-wrapper">
         <header class="header">
-            <h1>🎨 Generador de Imágenes</h1>
-            <p>Crea avatares y imágenes personalizadas para tus proyectos</p>
+            <div class="header-inner">
+                <div class="header-brand">
+                    <span class="brand-mark"></span>
+                    <span class="brand-name">Image Generator</span>
+                </div>
+                <p class="header-tagline">Crea imágenes y avatares a medida</p>
+            </div>
         </header>
 
-        <main class="main-content">
-            <div class="controls-panel">
-                <div class="control-group">
-                    <h3>Configuración Básica</h3>
-                    
-                    <div class="form-group">
-                        <label for="imageName">Nombre de la imagen:</label>
-                        <input type="text" id="imageName" placeholder="mi-avatar" value="mi-avatar">
+        <main class="main-layout">
+            <!-- Panel de controles -->
+            <aside class="controls-panel">
+                <form class="controls-form" autocomplete="off">
+
+                    <!-- OPCIONES PRINCIPALES -->
+                    <section class="option-section">
+                        <h2 class="section-title">Configuración</h2>
+
+                        <!-- Tamaño -->
+                        <div class="field-row field-row--split">
+                            <div class="field">
+                                <label class="field-label" for="imageWidth">Ancho <span class="field-unit">px</span></label>
+                                <input class="field-input" type="number" id="imageWidth" value="256" min="32" max="2048" placeholder="256">
+                            </div>
+                            <div class="field-separator">×</div>
+                            <div class="field">
+                                <label class="field-label" for="imageHeight">Alto <span class="field-unit">px</span></label>
+                                <input class="field-input" type="number" id="imageHeight" value="256" min="32" max="2048" placeholder="256">
+                            </div>
+                        </div>
+
+                        <!-- Presets de tamaño -->
+                        <div class="size-presets">
+                            <button type="button" class="preset-btn" data-w="64" data-h="64">64²</button>
+                            <button type="button" class="preset-btn preset-btn--active" data-w="256" data-h="256">256²</button>
+                            <button type="button" class="preset-btn" data-w="512" data-h="512">512²</button>
+                            <button type="button" class="preset-btn" data-w="1024" data-h="1024">1024²</button>
+                            <button type="button" class="preset-btn" data-w="1200" data-h="630">OG 1200×630</button>
+                        </div>
+
+                        <!-- Formato -->
+                        <div class="field">
+                            <label class="field-label" for="imageFormat">Formato</label>
+                            <div class="format-selector">
+                                <label class="format-option format-option--active">
+                                    <input type="radio" name="imageFormat" id="imageFormat" value="jpeg" checked>
+                                    <span>JPEG</span>
+                                </label>
+                                <label class="format-option">
+                                    <input type="radio" name="imageFormat" value="png">
+                                    <span>PNG</span>
+                                </label>
+                                <label class="format-option">
+                                    <input type="radio" name="imageFormat" value="webp">
+                                    <span>WebP</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Nombre del archivo -->
+                        <div class="field">
+                            <label class="field-label" for="imageName">Nombre del archivo</label>
+                            <input class="field-input" type="text" id="imageName" value="mi-avatar" placeholder="mi-avatar">
+                        </div>
+
+                        <!-- Texto -->
+                        <div class="field">
+                            <label class="field-label" for="avatarText">Texto</label>
+                            <input class="field-input" type="text" id="avatarText" value="JD" maxlength="20" placeholder="Ej: JD, LOGO">
+                        </div>
+
+                        <!-- Colores -->
+                        <div class="field-row field-row--split">
+                            <div class="field">
+                                <label class="field-label" for="backgroundColor">Fondo</label>
+                                <div class="color-field">
+                                    <input type="color" id="backgroundColor" value="#1A1A2E">
+                                    <span class="color-value" id="bgColorValue">#1A1A2E</span>
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label class="field-label" for="textColor">Texto</label>
+                                <div class="color-field">
+                                    <input type="color" id="textColor" value="#FFFFFF">
+                                    <span class="color-value" id="textColorValue">#FFFFFF</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- EXTRAS COLAPSABLE -->
+                    <section class="option-section option-section--extras">
+                        <button type="button" class="extras-toggle" id="extrasToggle" aria-expanded="false">
+                            <span class="extras-toggle-label">
+                                <span class="extras-toggle-icon">
+                                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                        <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.2"/>
+                                        <path d="M7 4.5V7M7 9.5V9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                                    </svg>
+                                </span>
+                                Más opciones
+                            </span>
+                            <span class="extras-toggle-count">2</span>
+                            <svg class="extras-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                                <path d="M3.5 5.25L7 8.75L10.5 5.25" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+
+                        <div class="extras-body" id="extrasBody">
+
+                            <!-- Estilo del avatar -->
+                            <div class="field">
+                                <label class="field-label" for="avatarStyle">Estilo de fondo</label>
+                                <select class="field-select" id="avatarStyle">
+                                    <option value="initials" selected>Sólido</option>
+                                    <option value="gradient">Gradiente</option>
+                                    <option value="geometric">Geométrico</option>
+                                    <option value="pattern">Patrón</option>
+                                    <option value="minimal">Minimalista</option>
+                                </select>
+                            </div>
+
+                            <!-- Tamaño de fuente -->
+                            <div class="field">
+                                <div class="field-label-row">
+                                    <label class="field-label" for="fontSize">Tamaño de fuente</label>
+                                    <span class="field-value" id="fontSizeValue">50%</span>
+                                </div>
+                                <input class="field-range" type="range" id="fontSize" min="20" max="80" value="50">
+                            </div>
+
+                            <!-- Bordes redondeados -->
+                            <div class="field">
+                                <div class="field-label-row">
+                                    <label class="field-label" for="borderRadius">Bordes redondeados</label>
+                                    <span class="field-value" id="borderRadiusValue">0px</span>
+                                </div>
+                                <input class="field-range" type="range" id="borderRadius" min="0" max="50" value="0">
+                            </div>
+
+                            <!-- Tipo de gradiente -->
+                            <div class="field">
+                                <label class="field-label" for="gradientType">Tipo de gradiente</label>
+                                <select class="field-select" id="gradientType">
+                                    <option value="linear">Lineal</option>
+                                    <option value="radial">Radial</option>
+                                    <option value="diagonal">Diagonal</option>
+                                </select>
+                            </div>
+
+                            <!-- Sombra -->
+                            <div class="field field--toggle">
+                                <label class="field-label" for="shadow">Sombra interna</label>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="shadow">
+                                    <span class="toggle-track"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ACCIONES -->
+                    <div class="action-bar">
+                        <button type="button" id="downloadBtn" class="btn btn--primary">
+                            <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+                                <path d="M7.5 2V10M7.5 10L4.5 7M7.5 10L10.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 12.5H13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            Descargar
+                        </button>
+                        <button type="button" id="generateBtn" class="btn btn--secondary">
+                            <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+                                <path d="M13 7.5A5.5 5.5 0 1 1 7.5 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                <path d="M13 2.5V7.5H8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Regenerar
+                        </button>
+                        <button type="button" id="randomBtn" class="btn btn--ghost">
+                            <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
+                                <path d="M9.5 2.5H12.5V5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2.5 12.5L12.5 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                                <path d="M2.5 5.5V2.5H5.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12.5 9.5V12.5H9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M8 12.5H2.5V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Aleatorio
+                        </button>
                     </div>
 
-                    <div class="form-group">
-                        <label for="imageWidth">Ancho (píxeles):</label>
-                        <input type="number" id="imageWidth" placeholder="256" value="256" min="32" max="2048">
-                    </div>
+                </form>
+            </aside>
 
-                    <div class="form-group">
-                        <label for="imageHeight">Alto (píxeles):</label>
-                        <input type="number" id="imageHeight" placeholder="256" value="256" min="32" max="2048">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="imageFormat">Formato:</label>
-                        <select id="imageFormat">
-                            <option value="png" selected>PNG</option>
-                            <option value="jpg">JPG</option>
-                            <option value="svg">SVG</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="control-group">
-                    <h3>Estilo de Avatar</h3>
-                    
-                    <div class="form-group">
-                        <label for="avatarStyle">Estilo:</label>
-                        <select id="avatarStyle">
-                            <option value="initials" selected>Iniciales</option>
-                            <option value="geometric">Geométrico</option>
-                            <option value="gradient">Gradiente</option>
-                            <option value="pattern">Patrón</option>
-                            <option value="minimal">Minimalista</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="avatarText">Texto:</label>
-                        <input type="text" id="avatarText" placeholder="Tu texto aquí" value="JD" maxlength="20">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="backgroundColor">Color de fondo:</label>
-                        <input type="color" id="backgroundColor" value="#3B82F6">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="textColor">Color del texto:</label>
-                        <input type="color" id="textColor" value="#FFFFFF">
-                    </div>
-
-                    <div class="form-group">
-                        <label for="fontSize">Tamaño de fuente (%):</label>
-                        <input type="range" id="fontSize" min="20" max="80" value="50">
-                        <span id="fontSizeValue">50%</span>
-                    </div>
-                </div>
-
-                <div class="control-group">
-                    <h3>Opciones Avanzadas</h3>
-                    
-                    <div class="form-group">
-                        <label for="borderRadius">Bordes redondeados:</label>
-                        <input type="range" id="borderRadius" min="0" max="50" value="12">
-                        <span id="borderRadiusValue">12px</span>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="shadow">Sombra:</label>
-                        <input type="checkbox" id="shadow" checked>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="gradientType">Tipo de gradiente:</label>
-                        <select id="gradientType">
-                            <option value="linear">Lineal</option>
-                            <option value="radial">Radial</option>
-                            <option value="diagonal">Diagonal</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="action-buttons">
-                    <button id="generateBtn" class="btn btn-primary">🔄 Regenerar</button>
-                    <button id="downloadBtn" class="btn btn-success">💾 Descargar</button>
-                    <button id="randomBtn" class="btn btn-secondary">🎲 Aleatorio</button>
-                </div>
-            </div>
-
+            <!-- Panel de preview -->
             <div class="preview-panel">
-                <h3>Vista Previa</h3>
-                <div class="preview-container">
-                    <canvas id="previewCanvas" width="256" height="256"></canvas>
+                <div class="preview-stage">
+                    <div class="preview-canvas-wrapper" id="canvasWrapper">
+                        <canvas id="previewCanvas" width="256" height="256"></canvas>
+                    </div>
                 </div>
-                <div class="preview-info">
-                    <p><strong>Tamaño:</strong> <span id="previewSize">256x256</span></p>
-                    <p><strong>Formato:</strong> <span id="previewFormat">PNG</span></p>
-                    <p><strong>Archivo:</strong> <span id="previewFilename">mi-avatar.png</span></p>
+                <div class="preview-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Dimensiones</span>
+                        <span class="meta-value" id="previewSize">256 × 256</span>
+                    </div>
+                    <div class="meta-divider"></div>
+                    <div class="meta-item">
+                        <span class="meta-label">Formato</span>
+                        <span class="meta-value" id="previewFormat">JPEG</span>
+                    </div>
+                    <div class="meta-divider"></div>
+                    <div class="meta-item">
+                        <span class="meta-label">Archivo</span>
+                        <span class="meta-value" id="previewFilename">mi-avatar.jpeg</span>
+                    </div>
                 </div>
             </div>
         </main>
 
-        <div class="gallery">
-            <h3>Galería de Ejemplos</h3>
-            <div class="gallery-grid" id="galleryGrid">
-                <!-- Los ejemplos se generarán dinámicamente -->
+        <!-- Galería -->
+        <section class="gallery-section">
+            <div class="gallery-header">
+                <h2 class="gallery-title">Ejemplos</h2>
             </div>
-        </div>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </section>
     </div>
 
     <script src="script.js"></script>
 </body>
-</html> 
+</html>
